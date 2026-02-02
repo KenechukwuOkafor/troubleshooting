@@ -176,10 +176,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.head.appendChild(style);
     }
     
-   / ============================================//
-// CONTACT FORM HANDLING WITH FORMSUBMIT
-// ============================================
+    // ============================================
     // CONTACT FORM HANDLING WITH FORMSUBMIT
+    // Handles form submission with loading state and success message
     // ============================================
     const contactForm = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
@@ -189,11 +188,14 @@ document.addEventListener('DOMContentLoaded', function() {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
+            // Show loading spinner and disable button
             submitBtn.classList.add('loading');
             submitBtn.disabled = true;
             
+            // Get form data
             const formData = new FormData(contactForm);
             
+            // Submit via fetch to FormSubmit
             fetch(contactForm.action, {
                 method: 'POST',
                 body: formData,
@@ -202,20 +204,28 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             })
             .then(response => {
+                // Remove loading state
                 submitBtn.classList.remove('loading');
                 submitBtn.disabled = false;
                 
                 if (response.ok) {
+                    // Hide form and show success message
                     contactForm.classList.add('hidden');
                     successMessage.classList.add('show');
+                    
+                    // Scroll to success message smoothly
                     successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } else {
+                    // Show error alert
                     alert('There was a problem submitting your form. Please try again or contact us directly at kenocnigerialtd@yahoo.com');
                 }
             })
             .catch(error => {
+                // Remove loading state on error
                 submitBtn.classList.remove('loading');
                 submitBtn.disabled = false;
+                
+                // Show error alert
                 alert('There was a problem submitting your form. Please try again or contact us directly at kenocnigerialtd@yahoo.com');
                 console.error('Form submission error:', error);
             });
@@ -226,33 +236,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ============================================
 // UTILITY FUNCTIONS
+// Helper functions used throughout the site
 // ============================================
 
-function debounce(func, wait = 20, immediate = true) {
-    let timeout;
-    return function() {
-        const context = this;
-        const args = arguments;
-        const later = function() {
-            timeout = null;
-            if (!immediate) func.apply(context, args);
-        };
-        const callNow = immediate && !timeout;
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-        if (callNow) func.apply(context, args);
-    };
-}
-
-function isInViewport(element) {
-    const rect = element.getBoundingClientRect();
-    return (
-        rect.top >= 0 &&
-        rect.left >= 0 &&
-        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-}
+/**
+ * Debounce function - Limits how often a function can run
+ * Useful for scroll and resize event handlers
  * @param {Function} func - Function to debounce
  * @param {Number} wait - Milliseconds to wait
  * @param {Boolean} immediate - Run on leading edge
@@ -287,3 +276,117 @@ function isInViewport(element) {
         rect.right <= (window.innerWidth || document.documentElement.clientWidth)
     );
 }
+
+
+
+
+
+
+
+ const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    if (galleryItems.length > 0 && lightbox) {
+        // Add click event to each gallery item
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('.gallery-image img');
+                const caption = this.getAttribute('data-caption') || this.querySelector('.gallery-caption')?.textContent;
+                
+                if (img) {
+                    lightbox.style.display = 'block';
+                    lightboxImg.src = img.src;
+                    if (caption) {
+                        lightboxCaption.textContent = caption;
+                    }
+                }
+            });
+        });
+
+        // Close lightbox when clicking the X
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', function() {
+                lightbox.style.display = 'none';
+            });
+        }
+
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.style.display === 'block') {
+                lightbox.style.display = 'none';
+            }
+        });
+    }
+    
+;
+
+// ============================================
+// UTILITY FUNCTIONS
+// Helper functions used throughout the site
+// ============================================
+
+/**
+ * Debounce function - Limits how often a function can run
+ * Useful for scroll and resize event handlers
+ * @param {Function} func - Function to debounce
+ * @param {Number} wait - Milliseconds to wait
+ * @param {Boolean} immediate - Run on leading edge
+ */
+function debounce(func, wait = 20, immediate = true) {
+    let timeout;
+    return function() {
+        const context = this;
+        const args = arguments;
+        const later = function() {
+            timeout = null;
+            if (!immediate) func.apply(context, args);
+        };
+        const callNow = immediate && !timeout;
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+        if (callNow) func.apply(context, args);
+    };
+}
+
+/**
+ * Check if element is in viewport
+ * @param {Element} element - DOM element to check
+ * @returns {Boolean} - True if element is visible in viewport
+ */
+function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
